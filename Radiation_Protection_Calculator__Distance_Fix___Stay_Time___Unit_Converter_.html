@@ -1,0 +1,2058 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#060913" />
+  <title>විකිරණ ආරක්ෂණ කැල්කියුලේටරය | Radiation Protection Suite</title>
+  <style>
+    /* =====================================================================
+       1. Offline Dark Mobile Design System
+       ===================================================================== */
+    :root {
+      color-scheme: dark;
+      --bg-base: #060913;
+      --bg-card: #0e1628;
+      --bg-card-alt: #131f38;
+      --bg-input: #060a14;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-amber: rgba(245, 158, 11, 0.48);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --amber: #f59e0b;
+      --amber-bright: #fbbf24;
+      --amber-ink: #060913;
+      --emerald: #10b981;
+      --emerald-soft: #34d399;
+      --rose: #f43f5e;
+      --rose-soft: #fb7185;
+      --sky: #38bdf8;
+      --red: #ef4444;
+      --red-soft: #f87171;
+      --font-sans: "Noto Sans Sinhala", "Nirmala UI", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 10px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      min-height: 100%;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background: var(--bg-base);
+      display: flex;
+      flex-direction: column;
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+      padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+    }
+
+    @media (min-width: 540px) {
+      body {
+        padding: 18px 12px;
+      }
+      .app-shell {
+        min-height: auto;
+        border-radius: 30px;
+        border: 1px solid var(--border-subtle);
+        box-shadow: 0 24px 72px rgba(0, 0, 0, 0.85);
+        padding-bottom: 24px;
+      }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* =====================================================================
+       2. Top Header & 3-Tab Switcher
+       ===================================================================== */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(6, 9, 19, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 12px 14px 10px 14px;
+      padding-top: calc(12px + env(safe-area-inset-top, 0px));
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      color: var(--amber);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .offline-tag {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: var(--emerald-soft);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      vertical-align: middle;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0 0;
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .reset-btn {
+      min-height: 38px;
+      padding: 0 11px;
+      border-radius: 11px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .reset-btn:hover, .reset-btn:active {
+      border-color: var(--border-amber);
+      color: var(--amber-bright);
+    }
+
+    .tab-bar {
+      margin-top: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 4px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+
+    .tab-btn {
+      min-height: 48px;
+      padding: 6px 4px;
+      border: none;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.25;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .tab-btn .tab-en {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      opacity: 0.85;
+    }
+
+    .tab-btn.active {
+      background: var(--amber);
+      color: var(--amber-ink);
+    }
+
+    /* Toast */
+    .toast {
+      margin: 10px 14px 0 14px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.42);
+      color: var(--emerald-soft);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* =====================================================================
+       3. Cards, Results, Inputs & Controls
+       ===================================================================== */
+    .main-area {
+      padding: 14px 14px 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .view-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 15px;
+    }
+
+    .hero-card {
+      background: linear-gradient(175deg, rgba(245, 158, 11, 0.11) 0%, rgba(14, 22, 40, 0.98) 46%);
+      border: 1.5px solid var(--border-amber);
+      border-radius: var(--radius-xl);
+      padding: 16px;
+    }
+
+    .hero-card.error-state {
+      background: linear-gradient(175deg, rgba(239, 68, 68, 0.12) 0%, rgba(14, 22, 40, 0.98) 48%);
+      border-color: rgba(239, 68, 68, 0.55);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title-si {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--amber-bright);
+    }
+
+    .card-formula-en {
+      margin-top: 2px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.2;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .pill-closer {
+      background: rgba(244, 63, 94, 0.16);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      color: var(--rose-soft);
+    }
+
+    .pill-farther {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: var(--emerald-soft);
+    }
+
+    .pill-same {
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      color: var(--sky);
+    }
+
+    .pill-error {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      color: var(--red-soft);
+    }
+
+    .big-readout-row {
+      margin-top: 12px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .big-num-group {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .big-num {
+      font-family: var(--font-mono);
+      font-size: 38px;
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--amber-bright);
+      letter-spacing: -0.025em;
+      word-break: break-word;
+    }
+
+    .big-num.invalid {
+      font-size: 32px;
+      color: var(--red-soft);
+    }
+
+    .big-unit {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--amber);
+    }
+
+    .hero-right-meta {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .conv-grid-3 {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .conv-tile {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 8px 6px;
+      text-align: center;
+      min-width: 0;
+    }
+
+    .conv-tile.active-unit {
+      border-color: var(--border-amber);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .conv-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .conv-tile.active-unit .conv-label {
+      color: var(--amber);
+    }
+
+    .conv-val {
+      margin-top: 3px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .conv-tile.active-unit .conv-val {
+      color: var(--amber-bright);
+    }
+
+    .cta-btn {
+      margin-top: 14px;
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: var(--amber);
+      color: var(--amber-ink);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .cta-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .cta-btn:not(:disabled):active {
+      transform: scale(0.985);
+      background: var(--amber-bright);
+    }
+
+    /* Validation Error Banner */
+    .error-banner {
+      margin-top: 10px;
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(239, 68, 68, 0.16);
+      border: 1.5px solid rgba(239, 68, 68, 0.52);
+      color: var(--red-soft);
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    /* Mode Switcher inside Distance Card */
+    .mode-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 12px;
+    }
+
+    .mode-option {
+      min-height: 42px;
+      padding: 6px 8px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.25;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mode-option .mode-en {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .mode-option.active {
+      background: var(--bg-card-alt);
+      color: var(--amber-bright);
+      border: 1px solid var(--border-amber);
+    }
+
+    /* Field Header & Inputs */
+    .field-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .field-names {
+      min-width: 0;
+    }
+
+    .field-si {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .field-en {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .field-inputs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .num-box {
+      width: 98px;
+      min-height: 42px;
+      padding: 7px 9px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1.5px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 800;
+      text-align: right;
+      outline: none;
+    }
+
+    .num-box:focus {
+      border-color: var(--amber);
+    }
+
+    .num-box.invalid-input {
+      border-color: var(--red);
+      color: var(--red-soft);
+    }
+
+    .sel-box {
+      min-height: 42px;
+      padding: 7px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1.5px solid var(--border-subtle);
+      color: var(--amber-bright);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .unit-tag {
+      min-height: 42px;
+      min-width: 40px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1.5px solid var(--border-subtle);
+      color: var(--sky);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    input[type="range"].slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 32px;
+      margin: 6px 0 0 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    input[type="range"].slider::-webkit-slider-runnable-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: #1e293b;
+    }
+
+    input[type="range"].slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--amber);
+      border: 2.5px solid #ffffff;
+      margin-top: -7.5px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+    }
+
+    .hint-bar {
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .d2-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--sky);
+    }
+
+    .presets-3 {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .pill-btn {
+      min-height: 44px;
+      padding: 6px 5px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+    }
+
+    .pill-btn .sub-lbl {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 700;
+      opacity: 0.85;
+    }
+
+    .pill-btn.active {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: var(--amber);
+      color: var(--amber-bright);
+    }
+
+    .pill-btn.closer-btn {
+      background: rgba(244, 63, 94, 0.11);
+      border-color: rgba(244, 63, 94, 0.35);
+      color: var(--rose-soft);
+    }
+
+    .pill-btn.farther-btn {
+      background: rgba(16, 185, 129, 0.11);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: var(--emerald-soft);
+    }
+
+    /* =====================================================================
+       4. Live HTML5 Canvas & Breakdown Cards
+       ===================================================================== */
+    .canvas-wrap {
+      margin-top: 10px;
+      width: 100%;
+      height: 184px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+    }
+
+    .canvas-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .breakdown-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .breakdown-math {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--amber-bright);
+      word-break: break-word;
+    }
+
+    .breakdown-si {
+      margin: 8px 0 0 0;
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .stay-summary-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stay-time-big {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--emerald-soft);
+      text-align: right;
+    }
+
+    .gauge-track {
+      margin-top: 8px;
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: #1e293b;
+      overflow: hidden;
+    }
+
+    .gauge-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--emerald);
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- Top Header & 3 Tabs -->
+    <header class="top-header">
+      <div class="brand-bar">
+        <div class="brand-left">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="12" r="2.3" />
+              <path d="M12 9.2V3.2a8.8 8.8 0 0 1 7.62 4.4l-5.2 3a2.8 2.8 0 0 0-2.42-1.4z" />
+              <path d="M14.42 13.4l5.2 3A8.8 8.8 0 0 1 12 20.8v-6a2.8 2.8 0 0 0 2.42-1.4z" />
+              <path d="M9.58 13.4a2.8 2.8 0 0 0 2.42 1.4v6a8.8 8.8 0 0 1-7.62-4.4l5.2-3z" />
+            </svg>
+          </div>
+          <div style="min-width: 0;">
+            <h1 class="brand-title">විකිරණ ආරක්ෂණ <span class="offline-tag">OFFLINE</span></h1>
+            <p class="brand-sub">Radiation Protection Suite · SI / English</p>
+          </div>
+        </div>
+        <button type="button" id="resetActiveBtn" class="reset-btn" aria-label="Reset current tab">
+          <span>↺ Reset</span>
+        </button>
+      </div>
+
+      <nav class="tab-bar" role="tablist" aria-label="Main Tabs">
+        <button type="button" id="tabDistBtn" role="tab" aria-selected="true" class="tab-btn active">
+          <span>↔ දුර (Distance)</span>
+          <span class="tab-en">I₂ = I₁(d₁/d₂)²</span>
+        </button>
+        <button type="button" id="tabStayBtn" role="tab" aria-selected="false" class="tab-btn">
+          <span>⏱ කාලය (Stay Time)</span>
+          <span class="tab-en">D = R·t &amp; Limit</span>
+        </button>
+        <button type="button" id="tabConvBtn" role="tab" aria-selected="false" class="tab-btn">
+          <span>⇄ ඒකක (Units)</span>
+          <span class="tab-en">μSv · mSv · Sv</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Toast Banner -->
+    <div id="toastBox" class="toast hidden" role="status" aria-live="polite">
+      <span id="toastText">යාවත්කාලීන කරන ලදී</span>
+      <button type="button" id="toastCloseBtn" style="background:none;border:none;color:inherit;font-weight:900;cursor:pointer;padding:2px 6px;">✕</button>
+    </div>
+
+    <main class="main-area">
+
+      <!-- =================================================================
+           TAB 1: DISTANCE / INVERSE SQUARE LAW (I2 = I1 * (d1 / d2)^2)
+           ================================================================= -->
+      <section id="panelDist" class="view-panel" aria-label="Distance Inverse Square Law">
+
+        <!-- Result Hero Card -->
+        <div id="distHeroCard" class="hero-card">
+          <div class="card-top">
+            <div>
+              <div class="card-title-si">නව විකිරණ ශීඝ්‍රතාව (New Dose Rate I₂)</div>
+              <div class="card-formula-en">Inverse Square Law: I₂ = I₁ × (d₁ / d₂)²</div>
+            </div>
+            <span id="distStatusPill" class="pill pill-closer">Closer (I₂ ↑)</span>
+          </div>
+
+          <div class="big-readout-row">
+            <div class="big-num-group">
+              <span id="distI2Out" class="big-num">800</span>
+              <span id="distI2UnitOut" class="big-unit">mSv/h</span>
+            </div>
+            <div class="hero-right-meta">
+              <div id="distRatioOut" style="color: var(--rose-soft); font-size: 13px; font-weight: 900;">Ratio: 4.00×</div>
+              <div id="distPairOut">d₁: 400m → d₂: 200m</div>
+            </div>
+          </div>
+
+          <!-- Strict Validation Error Box (d1 <= 0 or d2 <= 0) -->
+          <div id="distErrorBox" class="error-banner hidden" role="alert">
+            දුර d₁ සහ d₂ බිංදුවට වඩා වැඩි විය යුතුය / d1 and d2 must be &gt; 0
+          </div>
+
+          <!-- All 3 Converted Units -->
+          <div class="conv-grid-3">
+            <div id="tileRateMicro" class="conv-tile">
+              <div class="conv-label">μSv/h</div>
+              <div id="rateMicroOut" class="conv-val">800,000</div>
+            </div>
+            <div id="tileRateMilli" class="conv-tile active-unit">
+              <div class="conv-label">mSv/h</div>
+              <div id="rateMilliOut" class="conv-val">800</div>
+            </div>
+            <div id="tileRateSv" class="conv-tile">
+              <div class="conv-label">Sv/h</div>
+              <div id="rateSvOut" class="conv-val">0.8000</div>
+            </div>
+          </div>
+
+          <!-- Transfer I2 (converted to mSv/h) straight to Stay Time -->
+          <button type="button" id="useI2StayBtn" class="cta-btn">
+            <span>⏱ Use I₂ in Stay Time (mSv/h වෙත යවන්න)</span>
+          </button>
+        </div>
+
+        <!-- Mode Switcher & Distance Controls Card -->
+        <div class="card">
+          <div class="mode-toggle" role="group" aria-label="Distance Mode">
+            <button type="button" id="modeMoveBtn" class="mode-option active">
+              <span>චලනය (Move)</span>
+              <span class="mode-en">d₂ = d₁ − move</span>
+            </button>
+            <button type="button" id="modeDirectBtn" class="mode-option">
+              <span>නව දුර d₂ (Direct d2)</span>
+              <span class="mode-en">Enter d₂ directly</span>
+            </button>
+          </div>
+
+          <!-- Initial Dose Rate I1 -->
+          <div class="field-top">
+            <label for="i1Input" class="field-names">
+              <span class="field-si">ආරම්භක ශීඝ්‍රතාව</span>
+              <span class="field-en">Initial Dose Rate (I₁)</span>
+            </label>
+            <div class="field-inputs">
+              <input type="text" inputmode="decimal" id="i1Input" value="200" class="num-box" aria-label="Initial dose rate I1" />
+              <select id="i1UnitSelect" class="sel-box" aria-label="Dose rate unit">
+                <option value="μSv/h">μSv/h</option>
+                <option value="mSv/h" selected>mSv/h</option>
+                <option value="Sv/h">Sv/h</option>
+              </select>
+            </div>
+          </div>
+          <input type="range" id="i1Slider" min="0" max="2000" value="200" step="1" class="slider" aria-label="Initial dose rate slider" />
+
+          <!-- Initial Distance d1 -->
+          <div class="field-top" style="margin-top: 8px;">
+            <label for="d1Input" class="field-names">
+              <span class="field-si">ආරම්භක දුර (d₁)</span>
+              <span class="field-en">Initial Distance d₁ (m)</span>
+            </label>
+            <div class="field-inputs">
+              <input type="text" inputmode="decimal" id="d1Input" value="400" class="num-box" aria-label="Initial distance d1" />
+              <span class="unit-tag">m</span>
+            </div>
+          </div>
+          <input type="range" id="d1Slider" min="1" max="1000" value="400" step="1" class="slider" aria-label="Initial distance slider" />
+
+          <!-- Mode A ("move") or Mode B ("direct") Input -->
+          <div class="field-top" style="margin-top: 8px;">
+            <label id="distThirdLabel" for="distThirdInput" class="field-names">
+              <span class="field-si">ගමන් කළ දුර (+ ළඟට / - ඈතට)</span>
+              <span class="field-en">Moved Distance (d₂ = d₁ − move)</span>
+            </label>
+            <div class="field-inputs">
+              <input type="text" inputmode="decimal" id="distThirdInput" value="200" class="num-box" aria-label="Moved distance or direct d2" />
+              <span class="unit-tag" style="color: var(--emerald-soft);">m</span>
+            </div>
+          </div>
+          <input type="range" id="distThirdSlider" min="-600" max="399" value="200" step="1" class="slider" aria-label="Distance slider" />
+
+          <div class="hint-bar">
+            <span id="distHintL" style="color: var(--emerald-soft);">← Away (-m)</span>
+            <span id="distComputedD2Pill" class="d2-badge">d₂ = 200 m</span>
+            <span id="distHintR" style="color: var(--rose-soft);">Closer (+m) →</span>
+          </div>
+
+          <div class="presets-3">
+            <button type="button" id="presetMoveCloser" class="pill-btn closer-btn">
+              <span>+200m ළඟට</span>
+              <span class="sub-lbl">Closer (+move)</span>
+            </button>
+            <button type="button" id="presetMoveFarther" class="pill-btn farther-btn">
+              <span>-100m ඈතට</span>
+              <span class="sub-lbl">Farther (-move)</span>
+            </button>
+            <button type="button" id="presetDoubleD2" class="pill-btn">
+              <span>2× දුර (d₂)</span>
+              <span class="sub-lbl">d₂ = 2 × d₁</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live HTML5 Canvas: Source, d1 vs d2, Arrow, Ratio -->
+        <div class="card">
+          <div class="card-top">
+            <div>
+              <div class="card-title-si" style="color: var(--sky);">සජීවී දුර සහ තීව්‍රතා රූපය (Live Canvas)</div>
+              <div class="card-formula-en">Source · d₁ vs d₂ · Direction · (d₁/d₂)²</div>
+            </div>
+            <span id="canvasRatioBadge" class="mono" style="font-size: 11px; font-weight: 800; color: var(--amber-bright);">(d₁/d₂)² = 4.00×</span>
+          </div>
+          <div id="canvasWrap" class="canvas-wrap">
+            <canvas id="distCanvas"></canvas>
+          </div>
+
+          <div class="breakdown-box">
+            <div id="distMathLine" class="breakdown-math">I₂ = 200 × (400 / 200)² = 800 mSv/h</div>
+            <p id="distSinhalaLine" class="breakdown-si">
+              ප්‍රභවයට 200 m කින් ළඟා වූ බැවින් d₂ = 200 m වන අතර විකිරණ ශීඝ්‍රතාව 4.00× ගුණයකින් වැඩි වී 800 mSv/h වේ.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           TAB 2: STAY TIME & DOSE BY TIME (D = Rate * Time, Stay = Limit / Rate)
+           ================================================================= -->
+      <section id="panelStay" class="view-panel hidden" aria-label="Stay Time and Dose by Time">
+
+        <!-- Stay Time & Dose Hero Card -->
+        <div id="stayHeroCard" class="hero-card">
+          <div class="card-top">
+            <div>
+              <div class="card-title-si">රැඳී සිටිය හැකි උපරිම කාලය (Max Stay Time)</div>
+              <div class="card-formula-en">Stay Time = Limit ÷ Rate · Dose = Rate × Time</div>
+            </div>
+            <span id="staySafetyPill" class="pill pill-closer">Short Stay</span>
+          </div>
+
+          <div class="big-readout-row">
+            <div class="big-num-group">
+              <span id="stayTimeBig" class="big-num">1m 40s</span>
+            </div>
+            <div class="hero-right-meta">
+              <div id="staySinhalaDur" style="color: var(--text-primary); font-family: var(--font-sans);">මිනිත්තු 1 යි තත්පර 40 කි</div>
+              <div id="staySecHoursOut">100 s · 0.0278 h</div>
+            </div>
+          </div>
+
+          <!-- Dose for Selected Exposure Time (D = Rate * Time) -->
+          <div class="stay-summary-box">
+            <div>
+              <div class="field-si" style="color: var(--emerald-soft);">තෝරාගත් කාලයට මාත්‍රාව (Dose = Rate × Time)</div>
+              <div id="stayExpSub" class="field-en">For 30s at 1,800 mSv/h</div>
+            </div>
+            <div id="stayDoseOut" class="stay-time-big">15 mSv</div>
+          </div>
+
+          <!-- Dose vs Limit Progress Bar -->
+          <div style="margin-top: 10px;">
+            <div class="hint-bar">
+              <span style="color: var(--text-muted);">Limit Usage (<span id="stayLimitLabel" class="mono">50 mSv</span>)</span>
+              <span id="stayUsagePct" class="mono" style="color: var(--emerald-soft);">30.0%</span>
+            </div>
+            <div class="gauge-track">
+              <div id="stayUsageBar" class="gauge-bar" style="width: 30%;"></div>
+            </div>
+          </div>
+
+          <div id="stayErrorBox" class="error-banner hidden" role="alert">
+            මාත්‍රා ශීඝ්‍රතාව (Rate) සහ සීමාව (Limit) 0 ට වඩා වැඩි විය යුතුය / Rate and Limit must be &gt; 0
+          </div>
+        </div>
+
+        <!-- Dose Rate Input -->
+        <div class="card">
+          <div class="field-top">
+            <label for="stayRateInput" class="field-names">
+              <span class="field-si">විකිරණ ශීඝ්‍රතාව (Rate)</span>
+              <span class="field-en">Dose Rate</span>
+            </label>
+            <div class="field-inputs">
+              <input type="text" inputmode="decimal" id="stayRateInput" value="1800" class="num-box" aria-label="Stay dose rate" />
+              <select id="stayRateUnit" class="sel-box" aria-label="Stay dose rate unit">
+                <option value="μSv/h">μSv/h</option>
+                <option value="mSv/h" selected>mSv/h</option>
+                <option value="Sv/h">Sv/h</option>
+              </select>
+            </div>
+          </div>
+          <input type="range" id="stayRateSlider" min="1" max="5000" value="1800" step="1" class="slider" aria-label="Stay dose rate slider" />
+        </div>
+
+        <!-- Dose Limit Input + 1, 20, 50 mSv Presets -->
+        <div class="card">
+          <div class="field-top">
+            <label for="stayLimitInput" class="field-names">
+              <span class="field-si">මාත්‍රා සීමාව (Dose Limit)</span>
+              <span class="field-en">Allowed Dose Limit</span>
+            </label>
+            <div class="field-inputs">
+              <input type="text" inputmode="decimal" id="stayLimitInput" value="50" class="num-box" aria-label="Allowed dose limit" />
+              <select id="stayLimitUnit" class="sel-box" style="color: var(--sky);" aria-label="Allowed dose limit unit">
+                <option value="μSv">μSv</option>
+                <option value="mSv" selected>mSv</option>
+                <option value="Sv">Sv</option>
+              </select>
+            </div>
+          </div>
+          <input type="range" id="stayLimitSlider" min="1" max="100" value="50" step="1" class="slider" aria-label="Dose limit slider" />
+
+          <div class="presets-3">
+            <button type="button" data-lim="1" class="pill-btn stay-lim-pill">
+              <span>1 mSv</span>
+              <span class="sub-lbl">Public</span>
+            </button>
+            <button type="button" data-lim="20" class="pill-btn stay-lim-pill">
+              <span>20 mSv</span>
+              <span class="sub-lbl">Worker</span>
+            </button>
+            <button type="button" data-lim="50" class="pill-btn stay-lim-pill active">
+              <span>50 mSv</span>
+              <span class="sub-lbl">Max / Yr</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Exposure Time Input for D = Rate * Time -->
+        <div class="card">
+          <div class="field-top">
+            <label for="expTimeInput" class="field-names">
+              <span class="field-si">රැඳී සිටින කාලය (Time)</span>
+              <span class="field-en">Exposure Time for D = Rate × Time</span>
+            </label>
+            <div class="field-inputs">
+              <input type="text" inputmode="decimal" id="expTimeInput" value="30" class="num-box" aria-label="Exposure time" />
+              <select id="expTimeUnit" class="sel-box" style="color: var(--emerald-soft);" aria-label="Exposure time unit">
+                <option value="s" selected>sec (s)</option>
+                <option value="min">min (m)</option>
+                <option value="h">hr (h)</option>
+              </select>
+            </div>
+          </div>
+          <input type="range" id="expTimeSlider" min="0" max="300" value="30" step="1" class="slider" aria-label="Exposure time slider" />
+
+          <div class="breakdown-box">
+            <div id="stayFormulaLine" class="breakdown-math">Stay = 50 mSv ÷ 1,800 mSv/h = 100 s (1m 40s)</div>
+            <p id="staySinhalaNote" class="breakdown-si">
+              50 mSv සීමාවට ළඟා වීමට උපරිම කාලය මිනිත්තු 1 යි තත්පර 40 කි. තත්පර 30 කින් ලැබෙන මාත්‍රාව 15 mSv වේ.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           TAB 3: UNIT CONVERTER (μSv · mSv · Sv)
+           ================================================================= -->
+      <section id="panelConv" class="view-panel hidden" aria-label="Radiation Unit Converter">
+
+        <div class="hero-card">
+          <div class="card-top">
+            <div>
+              <div class="card-title-si">විකිරණ ඒකක පරිවර්තකය (Unit Converter)</div>
+              <div class="card-formula-en">1 Sv = 1,000 mSv = 1,000,000 μSv</div>
+            </div>
+            <span class="pill pill-same">100% Offline</span>
+          </div>
+
+          <div class="conv-grid-3" style="margin-top: 14px;">
+            <div class="conv-tile">
+              <div class="conv-label">Micro (μSv)</div>
+              <div id="convOutMicro" class="conv-val">1,000,000</div>
+            </div>
+            <div class="conv-tile active-unit">
+              <div class="conv-label">Milli (mSv)</div>
+              <div id="convOutMilli" class="conv-val">1,000</div>
+            </div>
+            <div class="conv-tile">
+              <div class="conv-label">Sievert (Sv)</div>
+              <div id="convOutSv" class="conv-val">1</div>
+            </div>
+          </div>
+
+          <div class="breakdown-box" style="margin-top: 12px;">
+            <div id="convRateSummary" class="breakdown-math">Rate Equivalent: 1,000 mSv/h · 1,000,000 μSv/h · 1 Sv/h</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="field-top">
+            <label for="convInput" class="field-names">
+              <span class="field-si">අගය ඇතුළත් කරන්න</span>
+              <span class="field-en">Enter Dose / Rate Value</span>
+            </label>
+            <div class="field-inputs">
+              <input type="text" inputmode="decimal" id="convInput" value="1" class="num-box" aria-label="Converter value" />
+              <select id="convFromUnit" class="sel-box" aria-label="Converter source unit">
+                <option value="μSv">μSv</option>
+                <option value="mSv">mSv</option>
+                <option value="Sv" selected>Sv</option>
+              </select>
+            </div>
+          </div>
+          <input type="range" id="convSlider" min="0" max="1000" value="1" step="0.5" class="slider" aria-label="Converter value slider" />
+
+          <div class="presets-3">
+            <button type="button" data-cval="1" data-cunit="mSv" class="pill-btn conv-preset">
+              <span>1 mSv</span>
+              <span class="sub-lbl">1,000 μSv</span>
+            </button>
+            <button type="button" data-cval="20" data-cunit="mSv" class="pill-btn conv-preset">
+              <span>20 mSv</span>
+              <span class="sub-lbl">0.02 Sv</span>
+            </button>
+            <button type="button" data-cval="1" data-cunit="Sv" class="pill-btn conv-preset active">
+              <span>1 Sv</span>
+              <span class="sub-lbl">1,000 mSv</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ===================================================================
+         State (Typing-Safe String + Numeric Values)
+         =================================================================== */
+      const state = {
+        activeTab: "distance", // "distance" | "stay" | "converter"
+
+        // Distance / Inverse Square Law
+        i1Raw: "200",
+        i1: 200,
+        i1Unit: "mSv/h",
+        d1Raw: "400",
+        d1: 400,
+        distMode: "move", // "move" (d2 = d1 - move) | "direct" (d2 directly)
+        thirdRaw: "200",
+        thirdVal: 200,
+        d2: 200,
+        d2Valid: true,
+        i2: 800,
+        ratioSquare: 4,
+
+        // Stay Time & Dose by Time
+        stayRateRaw: "1800",
+        stayRate: 1800,
+        stayRateUnit: "mSv/h",
+        stayLimitRaw: "50",
+        stayLimit: 50,
+        stayLimitUnit: "mSv",
+        expTimeRaw: "30",
+        expTime: 30,
+        expTimeUnit: "s",
+
+        // Unit Converter
+        convRaw: "1",
+        convVal: 1,
+        convUnit: "Sv",
+
+        toastTimer: null
+      };
+
+      const el = {
+        resetActiveBtn: document.getElementById("resetActiveBtn"),
+        tabDistBtn: document.getElementById("tabDistBtn"),
+        tabStayBtn: document.getElementById("tabStayBtn"),
+        tabConvBtn: document.getElementById("tabConvBtn"),
+        panelDist: document.getElementById("panelDist"),
+        panelStay: document.getElementById("panelStay"),
+        panelConv: document.getElementById("panelConv"),
+        toastBox: document.getElementById("toastBox"),
+        toastText: document.getElementById("toastText"),
+        toastCloseBtn: document.getElementById("toastCloseBtn"),
+
+        // Distance DOM
+        distHeroCard: document.getElementById("distHeroCard"),
+        distStatusPill: document.getElementById("distStatusPill"),
+        distI2Out: document.getElementById("distI2Out"),
+        distI2UnitOut: document.getElementById("distI2UnitOut"),
+        distRatioOut: document.getElementById("distRatioOut"),
+        distPairOut: document.getElementById("distPairOut"),
+        distErrorBox: document.getElementById("distErrorBox"),
+        tileRateMicro: document.getElementById("tileRateMicro"),
+        tileRateMilli: document.getElementById("tileRateMilli"),
+        tileRateSv: document.getElementById("tileRateSv"),
+        rateMicroOut: document.getElementById("rateMicroOut"),
+        rateMilliOut: document.getElementById("rateMilliOut"),
+        rateSvOut: document.getElementById("rateSvOut"),
+        useI2StayBtn: document.getElementById("useI2StayBtn"),
+
+        modeMoveBtn: document.getElementById("modeMoveBtn"),
+        modeDirectBtn: document.getElementById("modeDirectBtn"),
+        i1Input: document.getElementById("i1Input"),
+        i1UnitSelect: document.getElementById("i1UnitSelect"),
+        i1Slider: document.getElementById("i1Slider"),
+        d1Input: document.getElementById("d1Input"),
+        d1Slider: document.getElementById("d1Slider"),
+        distThirdLabel: document.getElementById("distThirdLabel"),
+        distThirdInput: document.getElementById("distThirdInput"),
+        distThirdSlider: document.getElementById("distThirdSlider"),
+        distHintL: document.getElementById("distHintL"),
+        distHintR: document.getElementById("distHintR"),
+        distComputedD2Pill: document.getElementById("distComputedD2Pill"),
+        presetMoveCloser: document.getElementById("presetMoveCloser"),
+        presetMoveFarther: document.getElementById("presetMoveFarther"),
+        presetDoubleD2: document.getElementById("presetDoubleD2"),
+
+        canvasRatioBadge: document.getElementById("canvasRatioBadge"),
+        canvasWrap: document.getElementById("canvasWrap"),
+        distCanvas: document.getElementById("distCanvas"),
+        distMathLine: document.getElementById("distMathLine"),
+        distSinhalaLine: document.getElementById("distSinhalaLine"),
+
+        // Stay Time DOM
+        stayHeroCard: document.getElementById("stayHeroCard"),
+        staySafetyPill: document.getElementById("staySafetyPill"),
+        stayTimeBig: document.getElementById("stayTimeBig"),
+        staySinhalaDur: document.getElementById("staySinhalaDur"),
+        staySecHoursOut: document.getElementById("staySecHoursOut"),
+        stayExpSub: document.getElementById("stayExpSub"),
+        stayDoseOut: document.getElementById("stayDoseOut"),
+        stayLimitLabel: document.getElementById("stayLimitLabel"),
+        stayUsagePct: document.getElementById("stayUsagePct"),
+        stayUsageBar: document.getElementById("stayUsageBar"),
+        stayErrorBox: document.getElementById("stayErrorBox"),
+        stayRateInput: document.getElementById("stayRateInput"),
+        stayRateUnit: document.getElementById("stayRateUnit"),
+        stayRateSlider: document.getElementById("stayRateSlider"),
+        stayLimitInput: document.getElementById("stayLimitInput"),
+        stayLimitUnit: document.getElementById("stayLimitUnit"),
+        stayLimitSlider: document.getElementById("stayLimitSlider"),
+        stayLimPills: document.querySelectorAll(".stay-lim-pill"),
+        expTimeInput: document.getElementById("expTimeInput"),
+        expTimeUnit: document.getElementById("expTimeUnit"),
+        expTimeSlider: document.getElementById("expTimeSlider"),
+        stayFormulaLine: document.getElementById("stayFormulaLine"),
+        staySinhalaNote: document.getElementById("staySinhalaNote"),
+
+        // Converter DOM
+        convOutMicro: document.getElementById("convOutMicro"),
+        convOutMilli: document.getElementById("convOutMilli"),
+        convOutSv: document.getElementById("convOutSv"),
+        convRateSummary: document.getElementById("convRateSummary"),
+        convInput: document.getElementById("convInput"),
+        convFromUnit: document.getElementById("convFromUnit"),
+        convSlider: document.getElementById("convSlider"),
+        convPresets: document.querySelectorAll(".conv-preset")
+      };
+
+      /* ===================================================================
+         Math & Unit Helpers (1 Sv = 1,000 mSv = 1,000,000 μSv)
+         =================================================================== */
+      function fmt(n) {
+        if (!isFinite(n) || isNaN(n) || n === 0) return "0";
+        const abs = Math.abs(n);
+        if (abs >= 10000) return n.toLocaleString("en-US", { maximumFractionDigits: 1 });
+        if (abs >= 100) return n.toLocaleString("en-US", { maximumFractionDigits: 2 });
+        if (abs >= 1) return n.toLocaleString("en-US", { maximumFractionDigits: 3 });
+        if (abs >= 0.0001) return n.toFixed(4);
+        return n.toExponential(2);
+      }
+
+      // Returns value in mSv (or mSv/h when rate unit is passed)
+      function toMilli(val, unit) {
+        if (unit.indexOf("μSv") === 0) return val / 1000;
+        if (unit.indexOf("Sv") === 0) return val * 1000;
+        return val;
+      }
+
+      function fromMilli(mVal, unit) {
+        if (unit.indexOf("μSv") === 0) return mVal * 1000;
+        if (unit.indexOf("Sv") === 0) return mVal / 1000;
+        return mVal;
+      }
+
+      function toHours(val, unit) {
+        if (unit === "s") return val / 3600;
+        if (unit === "min") return val / 60;
+        return val;
+      }
+
+      function formatCompactTime(sec) {
+        if (!isFinite(sec) || sec <= 0) return "0s";
+        if (sec < 1) return sec.toFixed(2) + "s";
+        const r = Math.round(sec);
+        const h = Math.floor(r / 3600);
+        const m = Math.floor((r % 3600) / 60);
+        const s = r % 60;
+        if (h > 0) return h + "h " + m + "m " + s + "s";
+        if (m > 0) return m + "m " + s + "s";
+        return s + "s";
+      }
+
+      function formatSinhalaTime(sec) {
+        if (!isFinite(sec) || sec <= 0) return "තත්පර 0 කි";
+        if (sec < 1) return "තත්පර " + sec.toFixed(2) + " කි";
+        const r = Math.round(sec);
+        const h = Math.floor(r / 3600);
+        const m = Math.floor((r % 3600) / 60);
+        const s = r % 60;
+        const parts = [];
+        if (h > 0) parts.push("පැය " + h);
+        if (m > 0) parts.push("මිනිත්තු " + m);
+        if (s > 0 || parts.length === 0) parts.push("තත්පර " + s);
+        if (parts.length === 1) return parts[0] + " කි";
+        if (parts.length === 2) return parts[0] + " යි " + parts[1] + " කි";
+        return parts[0] + ", " + parts[1] + " සහ " + parts[2] + " කි";
+      }
+
+      // Allows typing "-", ".", "-." without breaking cursor/sign
+      function isPartialNumber(str) {
+        const s = str.trim();
+        return s === "" || s === "-" || s === "." || s === "-.";
+      }
+
+      function showToast(msg) {
+        el.toastText.textContent = msg;
+        el.toastBox.classList.remove("hidden");
+        clearTimeout(state.toastTimer);
+        state.toastTimer = setTimeout(function () {
+          el.toastBox.classList.add("hidden");
+        }, 2300);
+      }
+
+      /* ===================================================================
+         Tab Switcher
+         =================================================================== */
+      function selectTab(tabName) {
+        state.activeTab = tabName;
+        el.panelDist.classList.toggle("hidden", tabName !== "distance");
+        el.panelStay.classList.toggle("hidden", tabName !== "stay");
+        el.panelConv.classList.toggle("hidden", tabName !== "converter");
+
+        el.tabDistBtn.classList.toggle("active", tabName === "distance");
+        el.tabDistBtn.setAttribute("aria-selected", String(tabName === "distance"));
+        el.tabStayBtn.classList.toggle("active", tabName === "stay");
+        el.tabStayBtn.setAttribute("aria-selected", String(tabName === "stay"));
+        el.tabConvBtn.classList.toggle("active", tabName === "converter");
+        el.tabConvBtn.setAttribute("aria-selected", String(tabName === "converter"));
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (tabName === "distance") {
+          resizeCanvas();
+        }
+      }
+
+      /* ===================================================================
+         TAB 1: Distance / Inverse Square Law (I2 = I1 * (d1 / d2)^2)
+         =================================================================== */
+      function switchDistMode(mode) {
+        state.distMode = mode;
+        const isMove = mode === "move";
+        el.modeMoveBtn.classList.toggle("active", isMove);
+        el.modeDirectBtn.classList.toggle("active", !isMove);
+
+        if (isMove) {
+          el.distThirdLabel.innerHTML =
+            '<span class="field-si">ගමන් කළ දුර (+ ළඟට / - ඈතට)</span><span class="field-en">Moved Distance (d₂ = d₁ − move)</span>';
+          const moveVal = Math.round((state.d1 - state.d2) * 1000) / 1000;
+          state.thirdRaw = String(moveVal);
+          el.distThirdInput.value = state.thirdRaw;
+          el.distHintL.textContent = "← Away (-m)";
+          el.distHintR.textContent = "Closer (+m) →";
+        } else {
+          el.distThirdLabel.innerHTML =
+            '<span class="field-si">නව දුර (d₂)</span><span class="field-en">Direct New Distance d₂ (m)</span>';
+          const d2Val = Math.round(state.d2 * 1000) / 1000;
+          state.thirdRaw = String(d2Val);
+          el.distThirdInput.value = state.thirdRaw;
+          el.distHintL.textContent = "← Closer (d₂ ↓)";
+          el.distHintR.textContent = "Farther (d₂ ↑) →";
+        }
+        recalcDistance();
+      }
+
+      function recalcDistance(syncSliderFromInput) {
+        const i1Parsed = isPartialNumber(state.i1Raw) ? 0 : parseFloat(state.i1Raw);
+        const i1 = isNaN(i1Parsed) || i1Parsed < 0 ? 0 : i1Parsed;
+
+        const d1Parsed = isPartialNumber(state.d1Raw) ? NaN : parseFloat(state.d1Raw);
+        const d1 = isNaN(d1Parsed) ? 0 : d1Parsed;
+
+        const thirdParsed = isPartialNumber(state.thirdRaw) ? 0 : parseFloat(state.thirdRaw);
+        const thirdVal = isNaN(thirdParsed) ? 0 : thirdParsed;
+
+        state.i1 = i1;
+        state.d1 = d1;
+        state.thirdVal = thirdVal;
+        state.i1Unit = el.i1UnitSelect.value;
+
+        // Compute d2 without silently clamping invalid d1/d2 to a wrong number
+        const rawD2 = state.distMode === "move" ? (d1 - thirdVal) : thirdVal;
+        const d1Ok = isFinite(d1) && d1 > 0;
+        const d2Ok = isFinite(rawD2) && rawD2 > 0;
+        const allValid = d1Ok && d2Ok;
+
+        state.d2 = rawD2;
+        state.d2Valid = allValid;
+
+        // Update slider ranges smoothly without overwriting text inputs while typing
+        if (state.distMode === "move") {
+          const baseD1 = d1Ok ? d1 : 100;
+          el.distThirdSlider.min = -Math.max(500, Math.round(baseD1 * 1.5));
+          el.distThirdSlider.max = Math.max(10, Math.round(baseD1 * 1.5));
+        } else {
+          const baseD1 = d1Ok ? d1 : 400;
+          el.distThirdSlider.min = 1;
+          el.distThirdSlider.max = Math.max(1000, Math.round(baseD1 * 2.5));
+        }
+
+        if (syncSliderFromInput) {
+          el.i1Slider.value = Math.min(2000, Math.max(0, i1));
+          if (d1Ok) el.d1Slider.value = Math.min(1000, Math.max(1, d1));
+          el.distThirdSlider.value = Math.min(
+            parseFloat(el.distThirdSlider.max),
+            Math.max(parseFloat(el.distThirdSlider.min), thirdVal)
+          );
+        }
+
+        el.d1Input.classList.toggle("invalid-input", !d1Ok);
+        el.distThirdInput.classList.toggle("invalid-input", !d2Ok);
+
+        if (!allValid) {
+          el.distHeroCard.classList.add("error-state");
+          el.distErrorBox.classList.remove("hidden");
+          el.distStatusPill.className = "pill pill-error";
+          el.distStatusPill.textContent = "Invalid Distance";
+          el.distI2Out.className = "big-num invalid";
+          el.distI2Out.textContent = "ERR";
+          el.distI2UnitOut.textContent = "";
+          el.distRatioOut.textContent = "Ratio: —";
+          el.distPairOut.textContent = "d₁: " + (isFinite(d1) ? fmt(d1) : "?") + "m → d₂: " + (isFinite(rawD2) ? fmt(rawD2) : "?") + "m";
+          el.distComputedD2Pill.textContent = "d₂ = " + (isFinite(rawD2) ? fmt(rawD2) : "?") + " m";
+          el.rateMicroOut.textContent = "—";
+          el.rateMilliOut.textContent = "—";
+          el.rateSvOut.textContent = "—";
+          el.useI2StayBtn.disabled = true;
+          el.canvasRatioBadge.textContent = "(d₁/d₂)² = —";
+          el.distMathLine.textContent = "I₂ = " + fmt(i1) + " × (" + (isFinite(d1) ? fmt(d1) : "d₁") + " / " + (isFinite(rawD2) ? fmt(rawD2) : "d₂") + ")²";
+          el.distSinhalaLine.textContent = "දුර d₁ සහ d₂ බිංදුවට වඩා වැඩි විය යුතුය / d1 and d2 must be > 0.";
+          return;
+        }
+
+        el.distHeroCard.classList.remove("error-state");
+        el.distErrorBox.classList.add("hidden");
+        el.useI2StayBtn.disabled = false;
+        el.distI2Out.className = "big-num";
+
+        const ratio = d1 / rawD2;
+        const ratioSquare = ratio * ratio;
+        const i2 = i1 * ratioSquare;
+        state.ratioSquare = ratioSquare;
+        state.i2 = i2;
+
+        el.distI2Out.textContent = fmt(i2);
+        el.distI2UnitOut.textContent = state.i1Unit;
+        el.distPairOut.textContent = "d₁: " + fmt(d1) + "m → d₂: " + fmt(rawD2) + "m";
+        el.distComputedD2Pill.textContent = "d₂ = " + fmt(rawD2) + " m";
+        el.canvasRatioBadge.textContent = "(d₁/d₂)² = " + fmt(ratioSquare) + "×";
+
+        // 3 unit conversions for I2
+        const i2Milli = toMilli(i2, state.i1Unit);
+        el.rateMicroOut.textContent = fmt(fromMilli(i2Milli, "μSv/h"));
+        el.rateMilliOut.textContent = fmt(i2Milli);
+        el.rateSvOut.textContent = fmt(fromMilli(i2Milli, "Sv/h"));
+
+        el.tileRateMicro.classList.toggle("active-unit", state.i1Unit === "μSv/h");
+        el.tileRateMilli.classList.toggle("active-unit", state.i1Unit === "mSv/h");
+        el.tileRateSv.classList.toggle("active-unit", state.i1Unit === "Sv/h");
+
+        if (rawD2 < d1) {
+          const closerAmt = d1 - rawD2;
+          el.distStatusPill.className = "pill pill-closer";
+          el.distStatusPill.textContent = "Closer (I₂ ↑)";
+          el.distRatioOut.style.color = "var(--rose-soft)";
+          el.distRatioOut.textContent = "Ratio: " + fmt(ratioSquare) + "× ↑";
+          el.distMathLine.textContent =
+            "I₂ = " + fmt(i1) + " × (" + fmt(d1) + " / " + fmt(rawD2) + ")² = " +
+            fmt(i1) + " × " + fmt(ratioSquare) + " = " + fmt(i2) + " " + state.i1Unit;
+          el.distSinhalaLine.textContent =
+            "ප්‍රභවයට " + fmt(closerAmt) + " m කින් ළඟා වූ බැවින් d₂ = " + fmt(rawD2) +
+            " m වන අතර විකිරණ ශීඝ්‍රතාව " + fmt(ratioSquare) + "× ගුණයකින් වැඩි වී " +
+            fmt(i2) + " " + state.i1Unit + " වේ (Closer: I₂ increases).";
+        } else if (rawD2 > d1) {
+          const fartherAmt = rawD2 - d1;
+          el.distStatusPill.className = "pill pill-farther";
+          el.distStatusPill.textContent = "Farther (I₂ ↓)";
+          el.distRatioOut.style.color = "var(--emerald-soft)";
+          el.distRatioOut.textContent = "Ratio: " + fmt(ratioSquare) + "× ↓";
+          el.distMathLine.textContent =
+            "I₂ = " + fmt(i1) + " × (" + fmt(d1) + " / " + fmt(rawD2) + ")² = " +
+            fmt(i1) + " × " + fmt(ratioSquare) + " = " + fmt(i2) + " " + state.i1Unit;
+          el.distSinhalaLine.textContent =
+            "ප්‍රභවයෙන් " + fmt(fartherAmt) + " m කින් ඈත් වූ බැවින් d₂ = " + fmt(rawD2) +
+            " m වන අතර විකිරණ ශීඝ්‍රතාව " + fmt(ratioSquare) + "× සාධකයෙන් අඩු වී " +
+            fmt(i2) + " " + state.i1Unit + " වේ (Farther: I₂ decreases).";
+        } else {
+          el.distStatusPill.className = "pill pill-same";
+          el.distStatusPill.textContent = "Same Dist";
+          el.distRatioOut.style.color = "var(--sky)";
+          el.distRatioOut.textContent = "Ratio: 1.00×";
+          el.distMathLine.textContent =
+            "I₂ = " + fmt(i1) + " × (" + fmt(d1) + " / " + fmt(rawD2) + ")² = " + fmt(i2) + " " + state.i1Unit;
+          el.distSinhalaLine.textContent =
+            "දුර වෙනස් වී නොමැති බැවින් (d₂ = d₁) විකිරණ ශීඝ්‍රතාව " + fmt(i2) + " " + state.i1Unit + " ලෙස පවතී.";
+        }
+      }
+
+      /* ===================================================================
+         Live HTML5 Canvas (Source, d1 vs d2, Direction Arrow, Ratio)
+         =================================================================== */
+      const ctx = el.distCanvas.getContext("2d");
+      let wavePhase = 0;
+
+      function resizeCanvas() {
+        const box = el.canvasWrap.getBoundingClientRect();
+        if (box.width <= 0 || box.height <= 0) return;
+        const dpr = window.devicePixelRatio || 1;
+        el.distCanvas.width = Math.round(box.width * dpr);
+        el.distCanvas.height = Math.round(box.height * dpr);
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.scale(dpr, dpr);
+      }
+
+      function renderCanvasLoop() {
+        const box = el.canvasWrap.getBoundingClientRect();
+        const w = box.width;
+        const h = box.height;
+
+        if (w > 0 && h > 0) {
+          ctx.clearRect(0, 0, w, h);
+
+          if (!state.d2Valid) {
+            ctx.fillStyle = "#f87171";
+            ctx.font = "bold 12px sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("දුර d₁ සහ d₂ බිංදුවට වඩා වැඩි විය යුතුය / d1 and d2 must be > 0", w / 2, h / 2);
+            requestAnimationFrame(renderCanvasLoop);
+            return;
+          }
+
+          const srcX = 38;
+          const rightPad = 28;
+          const trackY = Math.round(h * 0.62);
+          const spanW = Math.max(80, w - srcX - rightPad);
+          const maxScale = Math.max(state.d1, state.d2, 10) * 1.15;
+
+          const toX = function (m) {
+            return srcX + (Math.min(maxScale, Math.max(0, m)) / maxScale) * spanW;
+          };
+
+          // Wave rings radiating from Source
+          wavePhase = (wavePhase + 0.5) % 28;
+          for (let r = wavePhase; r < spanW + 18; r += 28) {
+            const alpha = Math.max(0.04, 0.34 * (1 - r / (spanW + 22)));
+            ctx.beginPath();
+            ctx.arc(srcX, trackY, r, -Math.PI / 2.6, Math.PI / 2.6);
+            ctx.strokeStyle = "rgba(245, 158, 11, " + alpha + ")";
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+          }
+
+          // Baseline axis
+          ctx.beginPath();
+          ctx.moveTo(srcX, trackY);
+          ctx.lineTo(w - 16, trackY);
+          ctx.strokeStyle = "#334155";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          const x1 = toX(state.d1);
+          const x2 = toX(state.d2);
+          const isCloser = state.d2 < state.d1;
+          const isFarther = state.d2 > state.d1;
+          const d2Col = isCloser ? "#fb7185" : isFarther ? "#34d399" : "#38bdf8";
+
+          // Direction arrow from d1 to d2
+          if (Math.abs(x2 - x1) > 10) {
+            const ay = trackY - 36;
+            ctx.beginPath();
+            ctx.moveTo(x1, ay);
+            ctx.lineTo(x2, ay);
+            ctx.strokeStyle = d2Col;
+            ctx.lineWidth = 2.4;
+            ctx.stroke();
+
+            const dir = x2 < x1 ? -1 : 1;
+            ctx.beginPath();
+            ctx.moveTo(x2, ay);
+            ctx.lineTo(x2 - dir * 7.5, ay - 4.5);
+            ctx.lineTo(x2 - dir * 7.5, ay + 4.5);
+            ctx.closePath();
+            ctx.fillStyle = d2Col;
+            ctx.fill();
+
+            ctx.fillStyle = d2Col;
+            ctx.font = "bold 10.5px sans-serif";
+            ctx.textAlign = "center";
+            const dirText = isCloser ? "← Closer (ළඟට)" : "Farther (ඈතට) →";
+            ctx.fillText(dirText, (x1 + x2) / 2, ay - 9);
+          }
+
+          // Source node
+          ctx.beginPath();
+          ctx.arc(srcX, trackY, 9.5, 0, Math.PI * 2);
+          ctx.fillStyle = "#f59e0b";
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = "#fef3c7";
+          ctx.stroke();
+
+          ctx.fillStyle = "#fbbf24";
+          ctx.font = "bold 10.5px monospace";
+          ctx.textAlign = "center";
+          ctx.fillText("☢ SRC", srcX, trackY - 16);
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = "10px monospace";
+          ctx.fillText("0m", srcX, trackY + 23);
+
+          // d1 marker
+          ctx.beginPath();
+          ctx.arc(x1, trackY, 6, 0, Math.PI * 2);
+          ctx.fillStyle = "#38bdf8";
+          ctx.fill();
+          ctx.fillStyle = "#38bdf8";
+          ctx.font = "bold 10.5px monospace";
+          ctx.fillText("d₁:" + fmt(state.d1) + "m", x1, trackY + 24);
+
+          // d2 marker
+          ctx.beginPath();
+          ctx.arc(x2, trackY, 8, 0, Math.PI * 2);
+          ctx.fillStyle = d2Col;
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = "#ffffff";
+          ctx.stroke();
+
+          ctx.fillStyle = d2Col;
+          ctx.font = "bold 10.5px monospace";
+          const d2LabelY = Math.abs(x2 - x1) < 62 ? trackY + 40 : trackY + 24;
+          ctx.fillText("d₂:" + fmt(state.d2) + "m (" + fmt(state.ratioSquare) + "×)", x2, d2LabelY);
+        }
+
+        requestAnimationFrame(renderCanvasLoop);
+      }
+
+      /* ===================================================================
+         TAB 2: Stay Time & Dose by Time (D = Rate * Time, Stay = Limit / Rate)
+         =================================================================== */
+      function recalcStay(syncSliderFromInput) {
+        const rateParsed = isPartialNumber(state.stayRateRaw) ? NaN : parseFloat(state.stayRateRaw);
+        const rate = isNaN(rateParsed) ? 0 : rateParsed;
+
+        const limParsed = isPartialNumber(state.stayLimitRaw) ? NaN : parseFloat(state.stayLimitRaw);
+        const limit = isNaN(limParsed) ? 0 : limParsed;
+
+        const expParsed = isPartialNumber(state.expTimeRaw) ? 0 : parseFloat(state.expTimeRaw);
+        const expTime = isNaN(expParsed) || expParsed < 0 ? 0 : expParsed;
+
+        state.stayRate = rate;
+        state.stayLimit = limit;
+        state.expTime = expTime;
+        state.stayRateUnit = el.stayRateUnit.value;
+        state.stayLimitUnit = el.stayLimitUnit.value;
+        state.expTimeUnit = el.expTimeUnit.value;
+
+        const rateOk = isFinite(rate) && rate > 0;
+        const limitOk = isFinite(limit) && limit > 0;
+
+        if (syncSliderFromInput) {
+          if (rateOk) el.stayRateSlider.value = Math.min(5000, Math.max(1, rate));
+          if (limitOk) el.stayLimitSlider.value = Math.min(100, Math.max(1, limit));
+          el.expTimeSlider.value = Math.min(300, Math.max(0, expTime));
+        }
+
+        el.stayRateInput.classList.toggle("invalid-input", !rateOk);
+        el.stayLimitInput.classList.toggle("invalid-input", !limitOk);
+
+        const rateMsvPerHr = toMilli(rate, state.stayRateUnit);
+        const limitMsv = toMilli(limit, state.stayLimitUnit);
+        const expHours = toHours(expTime, state.expTimeUnit);
+        const expDoseMsv = rateMsvPerHr * expHours;
+
+        el.stayExpSub.textContent =
+          "For " + fmt(expTime) + " " + state.expTimeUnit + " at " + fmt(rate) + " " + state.stayRateUnit;
+        el.stayDoseOut.textContent = fmt(expDoseMsv) + " mSv";
+        el.stayLimitLabel.textContent = fmt(limit) + " " + state.stayLimitUnit;
+
+        if (!rateOk || !limitOk) {
+          el.stayHeroCard.classList.add("error-state");
+          el.stayErrorBox.classList.remove("hidden");
+          el.staySafetyPill.className = "pill pill-error";
+          el.staySafetyPill.textContent = "Invalid Input";
+          el.stayTimeBig.className = "big-num invalid";
+          el.stayTimeBig.textContent = "ERR";
+          el.staySinhalaDur.textContent = "වලංගු අගයන් ඇතුළත් කරන්න";
+          el.staySecHoursOut.textContent = "—";
+          el.stayUsagePct.textContent = "—";
+          el.stayUsageBar.style.width = "0%";
+          return;
+        }
+
+        el.stayHeroCard.classList.remove("error-state");
+        el.stayErrorBox.classList.add("hidden");
+        el.stayTimeBig.className = "big-num";
+
+        // Stay Time = Limit / Rate
+        const stayHours = limitMsv / rateMsvPerHr;
+        const staySec = stayHours * 3600;
+
+        el.stayTimeBig.textContent = formatCompactTime(staySec);
+        el.staySinhalaDur.textContent = formatSinhalaTime(staySec);
+        el.staySecHoursOut.textContent = fmt(staySec) + " s · " + fmt(stayHours) + " h";
+
+        if (staySec < 300) {
+          el.staySafetyPill.className = "pill pill-closer";
+          el.staySafetyPill.textContent = "Short Stay (<5m)";
+        } else if (staySec < 3600) {
+          el.staySafetyPill.className = "pill pill-same";
+          el.staySafetyPill.textContent = "Moderate (<1h)";
+        } else {
+          el.staySafetyPill.className = "pill pill-farther";
+          el.staySafetyPill.textContent = "Extended (1h+)";
+        }
+
+        // Dose vs Limit Progress
+        const usagePct = (expDoseMsv / limitMsv) * 100;
+        const clampedPct = Math.min(100, Math.max(0, usagePct));
+        el.stayUsagePct.textContent = usagePct.toFixed(1) + "%";
+        el.stayUsageBar.style.width = clampedPct + "%";
+
+        if (usagePct >= 100) {
+          el.stayUsageBar.style.backgroundColor = "var(--red)";
+          el.stayUsagePct.style.color = "var(--red-soft)";
+        } else if (usagePct >= 80) {
+          el.stayUsageBar.style.backgroundColor = "var(--amber)";
+          el.stayUsagePct.style.color = "var(--amber-bright)";
+        } else {
+          el.stayUsageBar.style.backgroundColor = "var(--emerald)";
+          el.stayUsagePct.style.color = "var(--emerald-soft)";
+        }
+
+        el.stayFormulaLine.textContent =
+          "Stay = " + fmt(limit) + " " + state.stayLimitUnit + " ÷ " +
+          fmt(rate) + " " + state.stayRateUnit + " = " + fmt(staySec) + " s · Dose = " + fmt(expDoseMsv) + " mSv";
+
+        el.staySinhalaNote.textContent =
+          fmt(limit) + " " + state.stayLimitUnit + " සීමාවට උපරිම රැඳී සිටිය හැකි කාලය " +
+          formatSinhalaTime(staySec) + " (" + formatCompactTime(staySec) + ") වන අතර, " +
+          fmt(expTime) + " " + state.expTimeUnit + " කින් ලැබෙන මාත්‍රාව " + fmt(expDoseMsv) + " mSv වේ.";
+
+        el.stayLimPills.forEach(function (pill) {
+          const match = state.stayLimitUnit === "mSv" && Number(pill.getAttribute("data-lim")) === limit;
+          pill.classList.toggle("active", match);
+        });
+      }
+
+      /* ===================================================================
+         TAB 3: Unit Converter (μSv · mSv · Sv)
+         =================================================================== */
+      function recalcConverter(syncSliderFromInput) {
+        const parsed = isPartialNumber(state.convRaw) ? 0 : parseFloat(state.convRaw);
+        const val = isNaN(parsed) || parsed < 0 ? 0 : parsed;
+        state.convVal = val;
+        state.convUnit = el.convFromUnit.value;
+
+        if (syncSliderFromInput) {
+          el.convSlider.value = Math.min(1000, Math.max(0, val));
+        }
+
+        const mVal = toMilli(val, state.convUnit);
+        const uVal = fromMilli(mVal, "μSv");
+        const sVal = fromMilli(mVal, "Sv");
+
+        el.convOutMicro.textContent = fmt(uVal);
+        el.convOutMilli.textContent = fmt(mVal);
+        el.convOutSv.textContent = fmt(sVal);
+
+        el.convRateSummary.textContent =
+          "Rate: " + fmt(uVal) + " μSv/h · " + fmt(mVal) + " mSv/h · " + fmt(sVal) + " Sv/h";
+
+        el.convPresets.forEach(function (btn) {
+          const match = Number(btn.getAttribute("data-cval")) === val && btn.getAttribute("data-cunit") === state.convUnit;
+          btn.classList.toggle("active", match);
+        });
+      }
+
+      /* ===================================================================
+         Wire All Event Listeners
+         =================================================================== */
+      el.tabDistBtn.addEventListener("click", function () { selectTab("distance"); });
+      el.tabStayBtn.addEventListener("click", function () { selectTab("stay"); });
+      el.tabConvBtn.addEventListener("click", function () { selectTab("converter"); });
+
+      el.toastCloseBtn.addEventListener("click", function () {
+        el.toastBox.classList.add("hidden");
+      });
+
+      // Distance Inputs
+      el.modeMoveBtn.addEventListener("click", function () { switchDistMode("move"); });
+      el.modeDirectBtn.addEventListener("click", function () { switchDistMode("direct"); });
+
+      el.i1Input.addEventListener("input", function () {
+        state.i1Raw = el.i1Input.value;
+        recalcDistance(true);
+      });
+      el.i1Slider.addEventListener("input", function () {
+        state.i1Raw = el.i1Slider.value;
+        el.i1Input.value = state.i1Raw;
+        recalcDistance(false);
+      });
+      el.i1UnitSelect.addEventListener("change", function () { recalcDistance(false); });
+
+      el.d1Input.addEventListener("input", function () {
+        state.d1Raw = el.d1Input.value;
+        recalcDistance(true);
+      });
+      el.d1Slider.addEventListener("input", function () {
+        state.d1Raw = el.d1Slider.value;
+        el.d1Input.value = state.d1Raw;
+        recalcDistance(false);
+      });
+
+      el.distThirdInput.addEventListener("input", function () {
+        state.thirdRaw = el.distThirdInput.value;
+        recalcDistance(true);
+      });
+      el.distThirdSlider.addEventListener("input", function () {
+        state.thirdRaw = el.distThirdSlider.value;
+        el.distThirdInput.value = state.thirdRaw;
+        recalcDistance(false);
+      });
+
+      el.presetMoveCloser.addEventListener("click", function () {
+        switchDistMode("move");
+        state.thirdRaw = "200";
+        el.distThirdInput.value = "200";
+        recalcDistance(true);
+      });
+
+      el.presetMoveFarther.addEventListener("click", function () {
+        switchDistMode("move");
+        state.thirdRaw = "-100";
+        el.distThirdInput.value = "-100";
+        recalcDistance(true);
+      });
+
+      el.presetDoubleD2.addEventListener("click", function () {
+        const baseD1 = state.d1 > 0 ? state.d1 : 400;
+        switchDistMode("direct");
+        const doubled = Math.round(baseD1 * 2 * 1000) / 1000;
+        state.thirdRaw = String(doubled);
+        el.distThirdInput.value = state.thirdRaw;
+        recalcDistance(true);
+      });
+
+      // Transfer I2 (converted to mSv/h) straight to Stay Time
+      el.useI2StayBtn.addEventListener("click", function () {
+        if (!state.d2Valid) return;
+        const i2InMsvPerHr = toMilli(state.i2, state.i1Unit);
+        const roundedMsv = Math.round(i2InMsvPerHr * 10000) / 10000;
+
+        el.stayRateUnit.value = "mSv/h";
+        state.stayRateRaw = String(roundedMsv);
+        el.stayRateInput.value = state.stayRateRaw;
+        recalcStay(true);
+        selectTab("stay");
+        showToast("I₂ (" + fmt(roundedMsv) + " mSv/h) Stay Time වෙත යොමු කරන ලදී!");
+      });
+
+      // Stay Time Inputs
+      el.stayRateInput.addEventListener("input", function () {
+        state.stayRateRaw = el.stayRateInput.value;
+        recalcStay(true);
+      });
+      el.stayRateSlider.addEventListener("input", function () {
+        state.stayRateRaw = el.stayRateSlider.value;
+        el.stayRateInput.value = state.stayRateRaw;
+        recalcStay(false);
+      });
+      el.stayRateUnit.addEventListener("change", function () { recalcStay(false); });
+
+      el.stayLimitInput.addEventListener("input", function () {
+        state.stayLimitRaw = el.stayLimitInput.value;
+        recalcStay(true);
+      });
+      el.stayLimitSlider.addEventListener("input", function () {
+        state.stayLimitRaw = el.stayLimitSlider.value;
+        el.stayLimitInput.value = state.stayLimitRaw;
+        recalcStay(false);
+      });
+      el.stayLimitUnit.addEventListener("change", function () { recalcStay(false); });
+
+      el.stayLimPills.forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          const v = pill.getAttribute("data-lim");
+          el.stayLimitUnit.value = "mSv";
+          state.stayLimitRaw = v;
+          el.stayLimitInput.value = v;
+          recalcStay(true);
+        });
+      });
+
+      el.expTimeInput.addEventListener("input", function () {
+        state.expTimeRaw = el.expTimeInput.value;
+        recalcStay(true);
+      });
+      el.expTimeSlider.addEventListener("input", function () {
+        state.expTimeRaw = el.expTimeSlider.value;
+        el.expTimeInput.value = state.expTimeRaw;
+        recalcStay(false);
+      });
+      el.expTimeUnit.addEventListener("change", function () { recalcStay(false); });
+
+      // Converter Inputs
+      el.convInput.addEventListener("input", function () {
+        state.convRaw = el.convInput.value;
+        recalcConverter(true);
+      });
+      el.convSlider.addEventListener("input", function () {
+        state.convRaw = el.convSlider.value;
+        el.convInput.value = state.convRaw;
+        recalcConverter(false);
+      });
+      el.convFromUnit.addEventListener("change", function () { recalcConverter(false); });
+
+      el.convPresets.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.convRaw = btn.getAttribute("data-cval");
+          el.convFromUnit.value = btn.getAttribute("data-cunit");
+          el.convInput.value = state.convRaw;
+          recalcConverter(true);
+        });
+      });
+
+      // Reset Active Tab
+      el.resetActiveBtn.addEventListener("click", function () {
+        if (state.activeTab === "distance") {
+          state.i1Raw = "200";
+          el.i1Input.value = "200";
+          el.i1UnitSelect.value = "mSv/h";
+          state.d1Raw = "400";
+          el.d1Input.value = "400";
+          state.d2 = 200;
+          state.distMode = "move";
+          state.thirdRaw = "200";
+          el.distThirdInput.value = "200";
+          switchDistMode("move");
+          recalcDistance(true);
+          showToast("Distance Reset කළා");
+        } else if (state.activeTab === "stay") {
+          state.stayRateRaw = "1800";
+          el.stayRateInput.value = "1800";
+          el.stayRateUnit.value = "mSv/h";
+          state.stayLimitRaw = "50";
+          el.stayLimitInput.value = "50";
+          el.stayLimitUnit.value = "mSv";
+          state.expTimeRaw = "30";
+          el.expTimeInput.value = "30";
+          el.expTimeUnit.value = "s";
+          recalcStay(true);
+          showToast("Stay Time Reset කළා");
+        } else {
+          state.convRaw = "1";
+          el.convInput.value = "1";
+          el.convFromUnit.value = "Sv";
+          recalcConverter(true);
+          showToast("Converter Reset කළා");
+        }
+      });
+
+      window.addEventListener("resize", resizeCanvas);
+
+      window.addEventListener("DOMContentLoaded", function () {
+        resizeCanvas();
+        switchDistMode("move");
+        recalcDistance(true);
+        recalcStay(true);
+        recalcConverter(true);
+        renderCanvasLoop();
+      });
+    })();
+  </script>
+</body>
+</html>
